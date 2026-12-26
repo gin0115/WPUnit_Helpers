@@ -8,13 +8,15 @@ Collection of helper functions, classes and traits for using WPUnit.
 [![PHP Version Require](http://poser.pugx.org/gin0115/wpunit-helpers/require/php)](https://packagist.org/packages/gin0115/wpunit-helpers)
 ![GitHub contributors](https://img.shields.io/github/contributors/gin0115/WPUnit_Helpers?label=Contributors)
 ![GitHub issues](https://img.shields.io/github/issues-raw/gin0115/WPUnit_Helpers)
-![](https://github.com/gin0115/WPUnit_Helpers/workflows/GitHub_CI/badge.svg " ")
+[![WP6.9 [PHP8.2-8.4] Tests](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_6_9.yaml/badge.svg)](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_6_9.yaml)
+[![WP7.0 [PHP8.2-8.4] Tests](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_0.yaml/badge.svg)](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_0.yaml)
+[![WP7.1 [PHP8.2-8.4] Tests](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_1.yaml/badge.svg)](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_1.yaml)
+[![WP7.2 [PHP8.2-8.4] Tests](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_2.yaml/badge.svg)](https://github.com/gin0115/WPUnit_Helpers/actions/workflows/WP_7_2.yaml)
 [![codecov](https://codecov.io/gh/gin0115/WPUnit_Helpers/branch/main/graph/badge.svg?token=0IFKfuE5Sf)](https://codecov.io/gh/gin0115/WPUnit_Helpers)
-[![Maintainability](https://api.codeclimate.com/v1/badges/5d49d0d2ac54b59c84d3/maintainability)](https://codeclimate.com/github/gin0115/WPUnit_Helpers/maintainability)
 
 ## Version
 
-**1.0.8**
+**1.1.2**
 
 ## Setup
 
@@ -153,6 +155,7 @@ These traits are designed to be used with the WP Unit TestCase. They provide a n
 **[Read More](docs/WP_Unit_TestCase_Helper_Traits.md)**
 
 ## Change log
+* 1.1.2 - Fixed type errors, and the test suite not running without a `.env` file. Minimum PHP version is now 8.2. Tested against WP 6.9, 7.0, 7.1 & 7.2.
 * 1.1.1 - Updates dependencies, added in missing docs, missing tests and renamed the `array_map_with` to `iterable_map_with` to better reflect the use case.
 * 1.1.0 - Replaced all instance of pipe() from Function_Constructors with compose() from Function_Constructors.
 * 1.0.7 - Updated dependencies for Function_Constructors and testing.

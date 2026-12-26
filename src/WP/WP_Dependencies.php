@@ -75,7 +75,7 @@ class WP_Dependencies {
 			throw new Exception( 'Failed to create temp file' );
 			// @codeCoverageIgnoreEnd
 		}
-		$temp_file = \stream_get_meta_data( $temp_file )['uri'];
+		$temp_file = \stream_get_meta_data( $temp_file )['uri'] ?? '';
 
 		Output::println( \sprintf( '** Downloading zip from %s', $url ) );
 		$download = \file_put_contents( $temp_file, fopen( $url, 'r' ) );
@@ -158,6 +158,4 @@ class WP_Dependencies {
 		$plugin  = \plugin_basename( \trim( $plugin ) );
 		return \in_array( $plugin, $current, true );
 	}
-
-
 }

@@ -82,7 +82,8 @@ class Meta_Data_Inspector {
 	 * @return self
 	 */
 	protected function map_meta_by_type(): self {
-		$this->registered_meta_data = Arr\flattenByN( 1 )(
+		/** @var array<Meta_Data_Entity> $entities */
+		$entities = Arr\flattenByN( 1 )(
 			Utils::iterable_map_with(
 				function ( $type, $meta_data ) {
 					return $this->map_meta_by_subtype( $type, $meta_data );
@@ -90,6 +91,8 @@ class Meta_Data_Inspector {
 				$this->wp_meta_keys ?? array()
 			)
 		);
+
+		$this->registered_meta_data = $entities;
 		return $this;
 	}
 
@@ -103,7 +106,8 @@ class Meta_Data_Inspector {
 	 * @return array<Meta_Data_Entity>
 	 */
 	protected function map_meta_by_subtype( string $type, array $subtypes ): array {
-		return Arr\flattenByN( 1 )(
+		/** @var array<Meta_Data_Entity> $entities */
+		$entities = Arr\flattenByN( 1 )(
 			Utils::iterable_map_with(
 				function ( string $subtype, array $meta_data, string $type ): array {
 					return $this->map_meta_by_key( $type, $subtype, $meta_data );
@@ -112,6 +116,8 @@ class Meta_Data_Inspector {
 				$type
 			)
 		);
+
+		return $entities;
 	}
 
 	/**
@@ -126,7 +132,8 @@ class Meta_Data_Inspector {
 	 * @return array<Meta_Data_Entity>
 	 */
 	protected function map_meta_by_key( string $type, string $subtype, array $meta ): array {
-		return Arr\flattenByN( 1 )(
+		/** @var array<Meta_Data_Entity> $entities */
+		$entities = Arr\flattenByN( 1 )(
 			Utils::iterable_map_with(
 				function ( string $meta_key, array $meta_details, string $type, string $subtype ): Meta_Data_Entity {
 					$entity                    = new Meta_Data_Entity();
@@ -147,6 +154,8 @@ class Meta_Data_Inspector {
 				$subtype
 			)
 		);
+
+		return $entities;
 	}
 
 	/**
@@ -157,6 +166,7 @@ class Meta_Data_Inspector {
 	 * @return Meta_Data_Entity|null
 	 */
 	public function find_post_meta( string $post_type, string $meta_key ): ?Meta_Data_Entity {
+		/** @var array<Meta_Data_Entity> $results */
 		$results = Arr\filterAnd(
 			F\propertyEquals( 'meta_type', 'post' ),
 			F\propertyEquals( 'sub_type', $post_type ),
@@ -192,6 +202,7 @@ class Meta_Data_Inspector {
 	 * @return Meta_Data_Entity|null
 	 */
 	public function find_term_meta( string $taxonomy, string $term_meta ): ?Meta_Data_Entity {
+		/** @var array<Meta_Data_Entity> $results */
 		$results = Arr\filterAnd(
 			F\propertyEquals( 'meta_type', 'term' ),
 			F\propertyEquals( 'sub_type', $taxonomy ),
@@ -209,12 +220,12 @@ class Meta_Data_Inspector {
 	 * @return array<Meta_Data_Entity>
 	 */
 	public function for_taxonomies( string ...$taxonomies ): array {
-		return array_values(
-			Arr\filterAnd(
-				F\propertyEquals( 'meta_type', 'term' ),
-				F\compose( F\getProperty( 'sub_type' ), C\isEqualIn( $taxonomies ) )
-			)( $this->registered_meta_data )
-		);
+		/** @var array<Meta_Data_Entity> $results */
+		$results = Arr\filterAnd(
+			F\propertyEquals( 'meta_type', 'term' ),
+			F\compose( F\getProperty( 'sub_type' ), C\isEqualIn( $taxonomies ) )
+		)( $this->registered_meta_data );
+		return array_values( $results );
 	}
 
 	/**
@@ -225,6 +236,7 @@ class Meta_Data_Inspector {
 	 * @return Meta_Data_Entity|null
 	 */
 	public function find_user_meta( string $meta_key ): ?Meta_Data_Entity {
+		/** @var array<Meta_Data_Entity> $results */
 		$results = Arr\filterAnd(
 			F\propertyEquals( 'meta_type', 'user' ),
 			F\propertyEquals( 'meta_key', $meta_key )
@@ -242,6 +254,7 @@ class Meta_Data_Inspector {
 	 * @return Meta_Data_Entity|null
 	 */
 	public function find_comment_meta( string $meta_key ): ?Meta_Data_Entity {
+		/** @var array<Meta_Data_Entity> $results */
 		$results = Arr\filterAnd(
 			F\propertyEquals( 'meta_type', 'comment' ),
 			F\propertyEquals( 'meta_key', $meta_key )
