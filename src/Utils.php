@@ -77,16 +77,19 @@ class Utils {
 		// Get the first level files/dirs
 		$contents = \scandir( $dir );
 
-		return Arr\filterMap(
+		/** @var array<string> $directories */
+		$directories = Arr\filterMap(
 			// Ensure only directorys that exist are returned.
-			function( string $element ) use ( $dir ): bool {
+			function ( string $element ) use ( $dir ): bool {
 				return \file_exists( $dir . \DIRECTORY_SEPARATOR . $element )
 					&& \is_dir( $dir . \DIRECTORY_SEPARATOR . $element );
 			},
 			// Map with full url.
-			function( string $dir_name ) use ( $dir ): string {
+			function ( string $dir_name ) use ( $dir ): string {
 				return realpath( $dir . \DIRECTORY_SEPARATOR . $dir_name ) ?: '';
 			}
 		)( array_diff( $contents ?: array(), array( '.', '..' ) ) );
+
+		return $directories;
 	}
 }

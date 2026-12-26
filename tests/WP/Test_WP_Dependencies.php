@@ -30,7 +30,7 @@ class Test_WP_Dependencies extends \WP_UnitTestCase {
 
 	/** @testdox Can install a plugin from its URL */
 	public function test_can_install_plugin_from_remote_zip(): void {
-		$plugin_url = 'https://downloads.wordpress.org/plugin/woocommerce.4.9.2.zip';
+		$plugin_url = 'https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip';
 		$wp_path    = TEST_FIXTURES_PATH . '/FileSystem/wordpress';
 
 		// Install WooComerce.
@@ -41,7 +41,7 @@ class Test_WP_Dependencies extends \WP_UnitTestCase {
 
 	/** @testdox Aborts if attempting to download a none existant file */
 	public function test_is_error_with_invlaid_url(): void {
-		$plugin_url = 'https://downloads.wordpress.org/plugin/woocommerce.4.9.2.zip';
+		$plugin_url = 'https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip';
 		$wp_path    = TEST_FIXTURES_PATH . '/FileSystem/wordpress';
 
 		$this->expectException( Exception::class );

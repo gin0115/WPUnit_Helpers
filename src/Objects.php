@@ -1,7 +1,5 @@
 <?php
 
-declare (strict_types=1);
-
 /**
  * Objects helper functions for working private and protected properties/methods
  *
@@ -22,6 +20,8 @@ declare (strict_types=1);
  * @package Gin0115\WPUnit_Helpers
  * @since 1.0.0
  * */
+
+declare(strict_types=1);
 
 namespace Gin0115\WPUnit_Helpers;
 
@@ -72,7 +72,5 @@ class Objects {
 		$property_value = $reflection->getProperty( $property );
 		$property_value->setAccessible( true );
 		$property_value->setValue( $object, $value );
-
 	}
-
 }
