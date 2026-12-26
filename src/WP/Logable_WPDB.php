@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 /**
  * An instance of WPDB where all queries are logged internally.
  *
@@ -9,6 +7,8 @@ declare(strict_types=1);
  * @author Glynn Quelch glynn@pinkcrab.co.uk
  * @since 0.0.1
  */
+
+declare(strict_types=1);
 
 namespace Gin0115\WPUnit_Helpers\WP;
 
@@ -26,29 +26,9 @@ class Logable_WPDB extends \wpdb {
 	public $then_return = null;
 
 	/**
-	 * Ignore the constructor!
-	 *
-	 * @param null $a
-	 * @param null $b
-	 * @param null $c
-	 * @param null $d
+	 * Ignore the constructor! Any arguments passed are not used.
 	 */
-	public function __construct( $a = null, $b = null, $c = null, $d = null ) {
-		$this->void( $a );
-		$this->void( $b );
-		$this->void( $c );
-		$this->void( $d );
-	}
-
-	/**
-	 * A function that doest nothing.
-	 *
-	 * @param mixed $a
-	 * @return void
-	 */
-	private function void( $a ): void {
-		$val = $a;
-	}
+	public function __construct() {}
 
 	/**
 	 * Logs any calls made to insert

@@ -46,4 +46,3 @@ trait User_Factory_Trait {
 		return new WP_User( $subscriber );
 	}
 }
-

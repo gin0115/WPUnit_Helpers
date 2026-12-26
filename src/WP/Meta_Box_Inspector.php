@@ -130,7 +130,7 @@ class Meta_Box_Inspector {
 		string $priority
 	): array {
 		return Utils::iterable_map_with(
-			function( $name, $meta_box_details, $post_type, $position, $priority ): Meta_Box_Entity {
+			function ( $name, $meta_box_details, $post_type, $position, $priority ): Meta_Box_Entity {
 				$meta_box            = new Meta_Box_Entity();
 				$meta_box->post_type = $post_type;
 				$meta_box->position  = $position;
@@ -199,5 +199,4 @@ class Meta_Box_Inspector {
 		$callback = $meta_box->callback;
 		$callback( $post, $meta_box->args );
 	}
-
 }

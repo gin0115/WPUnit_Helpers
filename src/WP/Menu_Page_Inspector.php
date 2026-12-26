@@ -130,7 +130,7 @@ class Menu_Page_Inspector {
 	protected function menu_items_without_separators(): array {
 		return array_filter(
 			$this->globals['menu'] ?? array(),
-			function( array $menu_item ): bool {
+			function ( array $menu_item ): bool {
 				return ! Str\contains( 'separator' )( $menu_item[2] )
 				|| $menu_item[4] !== 'wp-menu-separator';
 			},
@@ -208,7 +208,7 @@ class Menu_Page_Inspector {
 	 */
 	protected function hydrate_child_menu_page_entity( array $children, string $parent_key ): array {
 		return Utils::iterable_map_with(
-			function( $key, $child, $parent_key ) {
+			function ( $key, $child, $parent_key ) {
 				$page              = new Sub_Menu_Page_Entity();
 				$page->menu_slug   = $child[2];
 				$page->parent_slug = $parent_key;
@@ -231,7 +231,9 @@ class Menu_Page_Inspector {
 	 */
 	public function get_all_child_pages(): array {
 		$children = array_map( F\pluckProperty( 'children' ), $this->admin_pages );
-		return Arr\flattenByN( 1 )( $children );
+		/** @var array<Sub_Menu_Page_Entity> $pages */
+		$pages = Arr\flattenByN( 1 )( $children );
+		return $pages;
 	}
 
 	/**
@@ -253,11 +255,11 @@ class Menu_Page_Inspector {
 	 * @return array<Menu_Page_Interface>
 	 */
 	public function find_all( string $menu_slug ): array {
-		return array_values(
-			Arr\Filter(
-				F\propertyEquals( 'menu_slug', $menu_slug )
-			)( array_merge( $this->admin_pages, $this->get_all_child_pages() ) )
-		);
+		/** @var array<Menu_Page_Interface> $pages */
+		$pages = Arr\filter(
+			F\propertyEquals( 'menu_slug', $menu_slug )
+		)( array_merge( $this->admin_pages, $this->get_all_child_pages() ) );
+		return array_values( $pages );
 	}
 
 	/**
@@ -323,6 +325,6 @@ class Menu_Page_Inspector {
 			? \get_plugin_page_hookname( $page->menu_slug, '' ) // Parent
 			/** @var  Sub_Menu_Page_Entity */
 			: \get_plugin_page_hookname( $page->menu_slug, $page->parent_slug );
-		do_action( $page_hook, function( $e ) {} );
+		do_action( $page_hook, function ( $e ) {} );
 	}
 }

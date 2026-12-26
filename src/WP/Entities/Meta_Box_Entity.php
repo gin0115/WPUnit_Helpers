@@ -69,5 +69,4 @@ class Meta_Box_Entity {
 	 * @var array<string, mixed>
 	 */
 	public $args = array();
-
 }

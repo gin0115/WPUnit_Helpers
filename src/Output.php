@@ -31,7 +31,6 @@ class Output {
 	 * @return string
 	 */
 	public static function buffer( callable $action ): string {
-		$output = '';
 		ob_start();
 		$action();
 		$output = ob_get_contents();

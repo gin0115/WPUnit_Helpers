@@ -18,7 +18,6 @@ try {
 	$dotenv->load();
 } catch (\Throwable $th) {
 	// Do nothing if fails to find env as not used in pipeline.
-	die('Failed to load .env file');
 }
 
 // Set the fixtures path as a const.
@@ -31,7 +30,7 @@ tests_add_filter(
 		
 		// Download WooCommerce (For all WC traits and factories)
 		WP_Dependencies::install_remote_plugin_from_zip(
-			'https://downloads.wordpress.org/plugin/woocommerce.4.9.2.zip',
+			'https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip',
 			TEST_WP_INSTANCE_PATH
 		);
 		WP_Dependencies::activate_plugin( 'woocommerce/woocommerce.php' );
